@@ -50,4 +50,13 @@ public static Map<String, Long> itemsCount(List<Order> orders){
                 ));
 }
 
+public static List<String> getEmailAndWhoOrderedItems(List<Order> orders,String itemName){
+        return orders.stream()
+                .filter(order -> order.getItems().stream()
+                        .anyMatch(item -> item.getName().equalsIgnoreCase(itemName)))
+                .map(order -> order.getCustomer().getEmail())
+                .distinct()
+                .collect(Collectors.toList());
+}
+
 }
